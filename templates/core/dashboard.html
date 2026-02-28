@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Azizbek Prime Academy{% endblock %}
+{% block header %}Azizbek Prime Academy{% endblock %}
+
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Jami O'quvchilar</h3>
+        <div class="value">{{ total_students }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Aktiv Guruhlar</h3>
+        <div class="value">{{ active_groups }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Jami Kurslar</h3>
+        <div class="value" style="color: var(--accent-purple);">{{ total_courses }}</div>
+    </div>
+
+    <div class="stat-card">
+        <h3>Oylik Tushum ({{ current_month }})</h3>
+        <div class="value revenue">{{ monthly_revenue }} sum</div>
+    </div>
+    <div class="stat-card">
+        <h3>Qarzdorlar Soni</h3>
+        <div class="value debt">{{ debtors_count }} o'quvchi</div>
+    </div>
+</div>
+
+<div class="recent-activity stat-card">
+    <h3>Tizim Haqida</h3>
+    <p style="color: var(--text-secondary); margin-top: 1rem;">
+        Ushbu Mini CRM o'quv markazlari faoliyatini avtomatlashtirish uchun mo'ljallangan.
+        Admin paneli orqali kurslar, guruhlar va to'lovlarni to'liq boshqarishingiz mumkin.
+    </p>
+</div>
+{% endblock %}

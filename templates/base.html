@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Azizbek Prime Academy{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=2">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    {% if user.is_authenticated %}
+    <div class="sidebar">
+        <div class="logo">
+            <span class="logo-text">Azizbek</span><br>
+            <span class="logo-sub">PRIME ACADEMY</span>
+        </div>
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-item">Dashboard</a>
+            <a href="{% url 'public_courses' %}" class="nav-item">Kurslar</a>
+            <a href="{% url 'groups_list' %}" class="nav-item">Guruhlar</a>
+            <a href="{% url 'students_list' %}" class="nav-item">O'quvchilar</a>
+            <a href="{% url 'payments_list' %}" class="nav-item">To'lovlar</a>
+
+            {% if user.is_staff %}
+            <a href="{% url 'admin_panel' %}" class="nav-item" style="border: 1px solid var(--accent-blue);">Advanced
+                Admin</a>
+            {% endif %}
+
+            <div style="margin-top: auto;">
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-item"
+                        style="background:none; border:none; width:100%; text-align:left; cursor:pointer;">Chiqish</button>
+                </form>
+            </div>
+        </nav>
+    </div>
+    {% endif %}
+
+    <div class="main-content">
+        <header>
+            <h1>{% block header %}{% endblock %}</h1>
+            <div class="user-profile">
+                {% if user.is_authenticated %}
+                <span>{{ user.username }}</span>
+                <div class="avatar"></div>
+                {% endif %}
+            </div>
+        </header>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+
+</html>

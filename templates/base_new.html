@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Azizbek Prime Academy (V2){% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=10">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body
+    style="background-color: #020617; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; display: flex; min-height: 100vh;">
+    <div
+        style="width: 280px; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); border-right: 1px solid rgba(255,255,255,0.1); padding: 2rem; display: flex; flex-direction: column;">
+
+        <h2 style="font-family: 'Orbitron'; color: #38bdf8; margin-bottom: 2rem;">Azizbek</h2>
+        <nav style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <a href="{% url 'dashboard' %}"
+                style="padding: 0.75rem 1rem; color: #f8fafc; font-weight: 600; text-decoration: none; border-radius: 0.75rem; background: rgba(56, 189, 248, 0.1); transition: 0.3s;">🏡
+                Dashboard</a>
+
+            {% if user.is_staff %}
+            <a href="{% url 'admin_panel' %}"
+                style="padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; border-radius: 0.75rem; transition: 0.3s; border: 1px solid rgba(56, 189, 248, 0.2);">Advanced
+                Admin</a>
+            {% endif %} 
+
+            <a href="{% url 'public_courses' %}"
+                style="padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; border-radius: 0.75rem; transition: 0.3s;">Kurslar</a>
+            <a href="{% url 'groups_list' %}"
+                style="padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; border-radius: 0.75rem; transition: 0.3s;">Guruhlar</a>
+            <a href="{% url 'students_list' %}"
+                style="padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; border-radius: 0.75rem; transition: 0.3s;">O'quvchilar</a>
+
+            <a href="{% url 'payments_list' %}"
+                style="padding: 0.75rem 1rem; color: #94a3b8; text-decoration: none; border-radius: 0.75rem; transition: 0.3s;">To'lovlar</a>
+        </nav>
+        <div style="margin-top: auto;">
+            <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit"
+                    style="background:none; border:none; color:#f43f5e; cursor:pointer; font-family:inherit;">Chiqish</button>
+            </form>
+        </div>
+    </div>
+    <div style="flex: 1; padding: 2rem;">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1 style="font-size: 1.5rem; margin: 0;">{% block header %}{% endblock %}</h1>
+            <div>{{ user.username }} (V2)</div>
+        </header>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+
+</html>

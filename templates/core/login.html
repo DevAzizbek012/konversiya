@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login | Azizbek Prime Academy{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <span class="logo-text">Azizbek</span><br>
+            <span class="logo-sub">PRIME ACADEMY</span>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                <input type="text" name="username" id="id_username" placeholder="Foydalanuvchi nomi" required>
+            </div>
+            <div class="form-group">
+                <label for="id_password">Parol</label>
+                <input type="password" name="password" id="id_password" placeholder="********" required>
+            </div>
+
+            {% if form.errors %}
+            <div class="error-msg">
+                Username yoki parol noto'g'ri bo'lishi mumkin!
+            </div>
+            {% endif %}
+
+            <button type="submit" class="login-btn">Tizimga kirish</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    header {
+        display: none;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 400px;
+        padding: 2rem;
+    }
+
+    .login-card {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        padding: 3rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        text-align: center;
+    }
+
+    .login-header {
+        margin-bottom: 2.5rem;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    .login-header .logo-text {
+        font-size: 1.8rem;
+        color: var(--accent-blue);
+    }
+
+    .login-header .logo-sub {
+        font-size: 0.9rem;
+        color: var(--accent-purple);
+        letter-spacing: 2px;
+    }
+
+    .form-group {
+        text-align: left;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        margin-left: 0.5rem;
+    }
+
+    .form-group input {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.5);
+        border: 1px solid var(--glass-border);
+        padding: 0.85rem 1.25rem;
+        border-radius: 0.75rem;
+        color: white;
+        font-family: inherit;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.1);
+    }
+
+    .login-btn {
+        width: 100%;
+        background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        margin-top: 1rem;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    .error-msg {
+        color: #f43f5e;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+</style>
+{% endblock %}

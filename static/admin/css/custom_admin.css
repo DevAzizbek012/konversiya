@@ -1,0 +1,115 @@
+/* Reinforcing CSS for Sidebar and Icons */
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: rgba(30, 41, 59, 0.7);
+    --accent-blue: #38bdf8;
+    --accent-purple: #818cf8;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border-right: 1px solid var(--glass-border);
+    padding: 2rem;
+    position: fixed;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    padding: 0.85rem 1.25rem !important;
+    color: var(--text-secondary) !important;
+    text-decoration: none !important;
+    border-radius: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+}
+
+.nav-icon {
+    width: 20px !important;
+    height: 20px !important;
+    display: block !important;
+    opacity: 0.8 !important;
+    color: inherit !important;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: rgba(56, 189, 248, 0.1) !important;
+    color: var(--accent-blue) !important;
+    transform: translateX(8px);
+}
+
+.nav-item:hover .nav-icon,
+.nav-item.active .nav-icon {
+    opacity: 1 !important;
+    color: var(--accent-blue) !important;
+}
+
+/* Django Admin Specific Theming */
+#header {
+    background: var(--bg-dark) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+}
+
+#content {
+    background: var(--bg-dark) !important;
+    color: var(--text-primary) !important;
+}
+
+.module {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 1rem !important;
+    overflow: hidden;
+}
+
+.module h2 {
+    background: rgba(56, 189, 248, 0.1) !important;
+    color: var(--accent-blue) !important;
+}
+
+a:link,
+a:visited {
+    color: var(--accent-blue) !important;
+}
+
+#changelist {
+    background: transparent !important;
+}
+
+#changelist-filter {
+    background: var(--bg-card) !important;
+    border-radius: 1rem !important;
+    margin-left: 20px;
+}
+
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=number],
+select {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: white !important;
+    border-radius: 0.5rem !important;
+    padding: 5px 10px !important;
+}
+
+.button,
+input[type=submit] {
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)) !important;
+    border: none !important;
+    border-radius: 0.5rem !important;
+    padding: 10px 20px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+}

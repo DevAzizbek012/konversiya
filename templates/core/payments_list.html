@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}To'lovlar | Azizbek Prime Academy{% endblock %}
+{% block header %}To'lovlar Tarixi{% endblock %}
+
+{% block content %}
+<div class="stat-card" style="padding: 0; overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="background: rgba(16, 185, 129, 0.05); border-bottom: 1px solid var(--glass-border);">
+                <th style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">
+                    O'QUVCHI / ENROLLMENT</th>
+                <th style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">SANA
+                </th>
+                <th style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">MIQDOR
+                </th>
+                <th style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">QARZ
+                </th>
+                <th style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">OY
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payment in payments %}
+            <tr style="border-bottom: 1px solid var(--glass-border); transition: background 0.3s ease;"
+                onmouseover="this.style.background='rgba(255,255,255,0.02)'"
+                onmouseout="this.style.background='transparent'">
+                <td style="padding: 1.25rem;">
+                    <div style="color: white; font-weight: 500;">{{ payment.enrollment.student.user.username }}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Guruh: {{
+                        payment.enrollment.group.name }}</div>
+                </td>
+                <td style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.9rem;">
+                    {{ payment.date_paid|date:"d-m-Y" }}
+                </td>
+                <td style="padding: 1.25rem; color: #10b981; font-weight: 600;">
+                    {{ payment.amount }} sum
+                </td>
+                <td
+                    style="padding: 1.25rem; color: {% if payment.debt > 0 %}#f43f5e{% else %}var(--text-secondary){% endif %}; font-size: 0.9rem;">
+                    {{ payment.debt }} sum
+                </td>
+                <td style="padding: 1.25rem; color: var(--accent-purple); font-size: 0.9rem; font-weight: 500;">
+                    {{ payment.month }}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 3rem; text-align: center; color: var(--text-secondary);">To'lovlar
+                    topilmadi.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

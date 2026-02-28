@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kurslar | Azizbek Prime Academy{% endblock %}
+{% block header %}Bizning Kurslar{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+    {% for course in courses %}
+    <div class="stat-card" style="display: flex; flex-direction: column; height: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+            <div>
+                <h2
+                    style="font-family: 'Orbitron'; font-size: 1.25rem; color: var(--accent-blue); margin-bottom: 0.5rem;">
+                    {{ course.name }}</h2>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); opacity: 0.8;">{{ course.center.name }}
+                </div>
+            </div>
+            <div style="background: rgba(56, 189, 248, 0.1); padding: 0.5rem; border-radius: 0.5rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="color: var(--accent-blue);">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem; flex: 1;">
+            {{ course.description|default:"Ushbu kurs haqida batafsil ma'lumot tez orada joylanadi." }}
+        </p>
+
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; border-top: 1px solid var(--glass-border);">
+            <div class="value" style="font-size: 1.25rem; color: #10b981;">{{ course.price }} <span
+                    style="font-size: 0.8rem;">sum</span></div>
+            <a href="{% url 'course_registration' course.id %}" class="nav-item"
+                style="margin: 0; padding: 0.5rem 1rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);">
+                Ro'yxatdan o'tish
+            </a>
+
+        </div>
+    </div>
+    {% empty %}
+    <div class="stat-card" style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+        <h3 style="color: var(--text-secondary);">Hozircha kurslar mavjud emas.</h3>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Muvaffaqiyatli! | Azizbek Prime Academy{% endblock %}
+{% block header %}So'rov yuborildi{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 4rem auto; text-align: center;">
+    <div class="stat-card" style="padding: 3rem;">
+        <div
+            style="width: 80px; height: 80px; background: rgba(16, 185, 129, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+
+        <h2 style="font-family: 'Orbitron'; color: #10b981; margin-bottom: 1rem;">Muvaffaqiyatli!</h2>
+        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 2.5rem;">
+            Sizning <strong>{{ course.name }}</strong> kursi uchun so'rovingiz qabul qilindi.
+            Tez orada mutaxassislarimiz siz bilan bog'lanishadi.
+        </p>
+
+        <a href="{% url 'public_courses' %}" class="nav-item"
+            style="justify-content: center; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); padding: 1rem;">
+            Boshqa kurslarni ko'rish
+        </a>
+    </div>
+</div>
+{% endblock %}

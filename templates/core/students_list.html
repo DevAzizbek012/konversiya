@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}O'quvchilar | Azizbek Prime Academy{% endblock %}
+{% block header %}O'quvchilar Ro'yxati{% endblock %}
+
+{% block content %}
+<div class="stat-card" style="padding: 0; overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="background: rgba(56, 189, 248, 0.05); border-bottom: 1px solid var(--glass-border);">
+                <th style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">
+                    O'QUVCHI</th>
+                <th style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">MARKAZ
+                </th>
+                <th style="padding: 1.25rem; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">STATUS
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr style="border-bottom: 1px solid var(--glass-border);">
+                <td style="padding: 1.25rem;">
+                    <div style="color: white; font-weight: 600;">{{ student.user.username }}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">ID: {{ student.id }}</div>
+                </td>
+                <td style="padding: 1.25rem; color: var(--text-secondary);">
+                    {{ student.center.name }}
+                </td>
+                <td style="padding: 1.25rem;">
+                    <span style="color: var(--accent-blue);">Aktiv</span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="padding: 2rem; text-align: center; color: var(--text-secondary);">Ro'yxat bo'sh
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

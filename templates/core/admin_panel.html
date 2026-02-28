@@ -1,0 +1,342 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Panel | Azizbek Prime Academy{% endblock %}
+{% block header %}Boshqaruv Tizimi{% endblock %}
+
+{% block content %}
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    slate: { 950: '#020617', 900: '#0f172a', 800: '#1e293b', 700: '#334155' },
+                    accent: { blue: '#38bdf8', purple: '#818cf8', green: '#10b981', red: '#f43f5e' }
+                }
+            }
+        }
+    }
+</script>
+
+<div class="space-y-8 animate-fadeIn">
+    <!-- Tabs Header -->
+    <div
+        class="flex items-center justify-between bg-slate-900/50 p-2 rounded-2xl border border-slate-800 backdrop-blur-md">
+        <div class="flex space-x-1">
+            <button onclick="switchTab('courses')" id="tab-courses"
+                class="tab-btn px-6 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2 font-medium bg-slate-800 text-white shadow-lg shadow-blue-500/10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-blue" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+                Kurslar
+            </button>
+            <button onclick="switchTab('centers')" id="tab-centers"
+                class="tab-btn px-6 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2 font-medium text-slate-400 hover:text-white hover:bg-slate-800/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-purple" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                </svg>
+                Markazlar
+            </button>
+            <button onclick="switchTab('students')" id="tab-students"
+                class="tab-btn px-6 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2 font-medium text-slate-400 hover:text-white hover:bg-slate-800/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-blue" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+                O'quvchilar
+            </button>
+            <button onclick="switchTab('payments')" id="tab-payments"
+                class="tab-btn px-6 py-2.5 rounded-xl transition-all duration-300 flex items-center gap-2 font-medium text-slate-400 hover:text-white hover:bg-slate-800/50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent-green" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                </svg>
+                To'lovlar
+            </button>
+        </div>
+
+        <button onclick="openModal('addGlobal')"
+            class="bg-gradient-to-r from-accent-blue to-accent-purple hover:scale-105 transition-transform text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-purple-500/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Yangi Qo'shish
+        </button>
+    </div>
+
+    <!-- Contents -->
+    <div class="grid grid-cols-1 gap-6">
+        <!-- Courses Tab -->
+        <div id="content-courses" class="tab-content group transition-all duration-500">
+            <div
+                class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl transition-all group-hover:border-accent-blue/30">
+                <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-800/20">
+                    <h3 class="text-xl font-bold flex items-center gap-3">
+                        <span class="w-2 h-8 bg-accent-blue rounded-full"></span>
+                        Kurslar Ro'yxati
+                    </h3>
+                    <span class="text-slate-500 text-sm">{{ courses|length }} ta kurs mavjud</span>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {% for course in courses %}
+                        <div
+                            class="bg-slate-800/40 border border-slate-700 p-5 rounded-2xl hover:bg-slate-800/60 transition-all cursor-pointer group/card">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4
+                                    class="font-bold text-lg text-white group-hover/card:text-accent-blue transition-colors">
+                                    {{ course.name }}</h4>
+                                <span
+                                    class="bg-slate-900 text-accent-green text-xs font-bold px-3 py-1 rounded-full border border-accent-green/20">{{
+                                    course.price }} UZS</span>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-4">Davomiyligi: <span class="text-slate-200">{{
+                                    course.duration }}</span></p>
+                            <div class="flex gap-2">
+                                <a href="/admin/centers/course/{{ course.id }}/change/"
+                                    class="flex-1 text-center py-2 bg-slate-900 rounded-xl text-xs font-bold hover:bg-slate-700 transition-colors">Taxrirlash</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Centers Tab -->
+        <div id="content-centers" class="tab-content hidden group transition-all duration-500">
+            <div
+                class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl transition-all group-hover:border-accent-purple/30">
+                <div class="p-6 border-b border-slate-800 bg-slate-800/20">
+                    <h3 class="text-xl font-bold flex items-center gap-3">
+                        <span class="w-2 h-8 bg-accent-purple rounded-full"></span>
+                        O'quv Markazlari
+                    </h3>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4">
+                        {% for center in centers %}
+                        <div
+                            class="flex items-center justify-between bg-slate-800/40 p-5 rounded-2xl border border-slate-700 hover:border-accent-purple/50 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-accent-purple/10 flex items-center justify-center text-accent-purple">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 112 0v5m-4 0h8" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">{{ center.name }}</h4>
+                                    <p class="text-slate-400 text-sm">{{ center.address }}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-accent-purple font-mono font-bold">{{ center.phone }}</p>
+                                <a href="/admin/centers/center/{{ center.id }}/change/"
+                                    class="text-xs text-slate-500 hover:text-white underline mt-1 block">Batafsil</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Students Tab -->
+        <div id="content-students" class="tab-content hidden group transition-all duration-500">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="p-6 border-b border-slate-800 overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-slate-500 text-sm font-bold uppercase tracking-wider">
+                                <th class="pb-4 pl-4">F.I.SH</th>
+                                <th class="pb-4">Telefon</th>
+                                <th class="pb-4">Manzil</th>
+                                <th class="pb-4 text-right pr-4">Harakat</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            {% for student in students %}
+                            <tr class="hover:bg-slate-800/30 transition-colors group/row">
+                                <td class="py-4 pl-4">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold text-accent-blue">
+                                            {{ student.user.username|slice:":1"|upper }}
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-slate-200 group-hover/row:text-white">{{
+                                                student.user.get_full_name|default:student.user.username }}</p>
+                                            <p class="text-xs text-slate-500">ID: #{{ student.id }}</p>
+
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 text-slate-300 font-mono text-sm">{{
+                                    student.user.phone|default:student.parent_phone }}</td>
+
+                                <td class="py-4 text-slate-400 text-sm">{{ student.address|truncatechars:30 }}</td>
+                                <td class="py-4 text-right pr-4">
+                                    <a href="/admin/users/student/{{ student.id }}/change/"
+                                        class="px-4 py-1.5 bg-slate-800 rounded-lg text-xs font-bold hover:bg-slate-700 transition-all border border-slate-700">Profil</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payments Tab -->
+        <div id="content-payments" class="tab-content hidden group transition-all duration-500">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6">
+                    <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+                        <span class="w-2 h-8 bg-accent-green rounded-full"></span>
+                        Oxirgi To'lovlar
+                    </h3>
+                    <div class="space-y-4">
+                        {% for p in recent_payments %}
+                        <div
+                            class="flex items-center justify-between bg-slate-800/30 p-4 rounded-2xl border border-slate-700/50">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-accent-green/10 flex items-center justify-center text-accent-green">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zM12 4v16m8-8H4" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-sm">{{ p.enrollment.student.user.username }}</p>
+                                    <p class="text-[10px] text-slate-500 uppercase font-black">{{ p.month }}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-accent-green font-bold">+{{ p.amount }}</p>
+                                <p class="text-[10px] text-slate-500">{{ p.date_paid|date:"d.m.Y" }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6">
+                    <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+                        <span class="w-2 h-8 bg-accent-red rounded-full"></span>
+                        Qarzdorliklar
+                    </h3>
+                    <div class="flex flex-col items-center justify-center h-48 text-slate-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 mb-2 opacity-20" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <p class="text-sm">Barcha qarzdorliklar ro'yxati shakllanmoqda...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Placeholder -->
+<div id="globalModal"
+    class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md shadow-2xl animate-popIn">
+        <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+            <h3 class="text-xl font-bold" id="modalTitle">Ma'lumot Qo'shish</h3>
+            <button onclick="closeModal()" class="text-slate-500 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="p-8 space-y-4">
+            <p class="text-slate-400 text-sm text-center">Tizimga yangi ma'lumot qo'shish uchun admin paneliga o'tasiz.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+                <a href="/admin/centers/course/add/"
+                    class="p-4 bg-slate-800 rounded-2xl border border-slate-700 hover:border-accent-blue transition-all text-center">
+                    <div class="text-accent-blue font-bold text-sm">Kurs</div>
+                </a>
+                <a href="/admin/centers/center/add/"
+                    class="p-4 bg-slate-800 rounded-2xl border border-slate-700 hover:border-accent-purple transition-all text-center">
+                    <div class="text-accent-purple font-bold text-sm">Markaz</div>
+                </a>
+                <a href="/admin/users/student/add/"
+                    class="p-4 bg-slate-800 rounded-2xl border border-slate-700 hover:border-accent-green transition-all text-center">
+                    <div class="text-accent-green font-bold text-sm">O'quvchi</div>
+                </a>
+                <a href="/admin/finance/payment/add/"
+                    class="p-4 bg-slate-800 rounded-2xl border border-slate-700 hover:border-accent-red transition-all text-center">
+                    <div class="text-accent-red font-bold text-sm">To'lov</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => {
+            el.classList.add('hidden');
+            el.classList.remove('animate-fadeIn');
+        });
+        const content = document.getElementById('content-' + tabId);
+        content.classList.remove('hidden');
+        content.classList.add('animate-fadeIn');
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('bg-slate-800', 'text-white', 'shadow-lg', 'shadow-blue-500/10');
+            btn.classList.add('text-slate-400');
+            btn.blur();
+        });
+
+        const activeBtn = document.getElementById('tab-' + tabId);
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('bg-slate-800', 'text-white', 'shadow-lg', 'shadow-blue-500/10');
+    }
+
+    function openModal(type) {
+        document.getElementById('globalModal').classList.remove('hidden');
+        document.getElementById('globalModal').classList.add('flex');
+    }
+
+    function closeModal() {
+        document.getElementById('globalModal').classList.add('hidden');
+        document.getElementById('globalModal').classList.remove('flex');
+    }
+
+    // Simple animations
+    const style = document.createElement('style');
+    style.textContent = `
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+    .animate-popIn { animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+`;
+    document.head.appendChild(style);
+</script>
+
+<style>
+    /* Sidebar Active Overrides */
+    .nav-item.active {
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.1) 0%, rgba(129, 140, 248, 0.05) 100%) !important;
+        border-color: rgba(56, 189, 248, 0.4) !important;
+        color: white !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base_new.html' %}
+{% load static %}
+
+{% block title %}Kurslar | Azizbek Prime Academy{% endblock %}
+{% block header %}BIZNING KURSLAR{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
+    {% for course in courses %}
+    <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 2rem; padding: 2rem; backdrop-filter: blur(10px); display: flex; flex-direction: column; height: 100%; transition: 0.3s;"
+        onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='rgba(56, 189, 248, 0.3)'"
+        onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255,255,255,0.1)'">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+            <div>
+                <h2
+                    style="font-family: 'Orbitron'; font-size: 1.3rem; color: #38bdf8; margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+                    {{course.name}}</h2>
+                <div style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">{{course.center.name}}</div>
+            </div>
+            <div style="background: rgba(56, 189, 248, 0.1); padding: 0.75rem; border-radius: 1rem; color: #38bdf8;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.7; margin-bottom: 2rem; flex: 1; opacity: 0.8;">
+            {{ course.description|default:"Ushbu kurs haqida batafsil ma'lumot tez orada joylanadi. Biz bilan yangi
+            marralarni zabt eting." }}
+        </p>
+
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
+            <div>
+                <div
+                    style="color: #94a3b8; font-size: 0.75rem; margin-bottom: 0.25rem; text-transform: uppercase; font-weight: 700;">
+                    Kurs Narxi</div>
+                <div style="font-size: 1.4rem; color: #10b981; font-family: 'Orbitron'; font-weight: 700;">
+                    {{course.price}} <span style="font-size: 0.7rem; color: #94a3b8;">SUM</span></div>
+            </div>
+            <a href="{% url 'course_registration' course.id %}"
+                style="padding: 0.75rem 1.5rem; background: #38bdf8; color: white; text-decoration: none; border-radius: 1rem; font-size: 0.9rem; font-weight: 800; transition: 0.3s; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);"
+                onmouseover="this.style.background='#0ea5e9'; this.style.transform='scale(1.05)'"
+                onmouseout="this.style.background='#38bdf8'; this.style.transform='scale(1)'">Ro'yxatdan o'tish</a>
+        </div>
+    </div>
+    {% empty %}
+    <div
+        style="grid-column: 1 / -1; text-align: center; padding: 5rem; color: #94a3b8; background: rgba(30, 41, 59, 0.3); border-radius: 2rem; border: 1px dashed rgba(255,255,255,0.1);">
+        <h3 style="font-family: 'Orbitron'; margin-bottom: 1rem;">Hozircha kurslar mavjud emas.</h3>
+        <p>Yaqin orada yangi va qiziqarli kurslarimizni e'lon qilamiz!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

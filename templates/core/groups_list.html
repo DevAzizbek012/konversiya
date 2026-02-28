@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Guruhlar | Azizbek Prime Academy{% endblock %}
+{% block header %}Barcha Guruhlar{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+    {% for group in groups %}
+    <div class="stat-card">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+            <div>
+                <h3 style="color: var(--accent-blue); font-size: 1.1rem; margin-bottom: 0.25rem;">{{ group.name }}</h3>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);">Kurs: {{ group.course.name }}</div>
+            </div>
+            <div
+                style="background: {% if group.is_active %}rgba(16, 185, 129, 0.1){% else %}rgba(244, 63, 94, 0.1){% endif %}; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.75rem; color: {% if group.is_active %}#10b981{% else %}#f43f5e{% endif %};">
+                {% if group.is_active %}Aktiv{% else %}Yakunlangan{% endif %}
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="font-size: 0.85rem;">
+                <div style="color: var(--text-secondary); margin-bottom: 0.25rem;">O'qituvchi</div>
+                <div style="color: white; font-weight: 500;">{{ group.teacher.username }}</div>
+            </div>
+            <div style="font-size: 0.85rem;">
+                <div style="color: var(--text-secondary); margin-bottom: 0.25rem;">Talabalar</div>
+                <div style="color: white; font-weight: 500;">{{ group.enrollment_set.count }} / {{
+                    group.capacity|default:"∞" }}</div>
+            </div>
+        </div>
+
+        <div style="background: rgba(15, 23, 42, 0.5); border-radius: 0.75rem; padding: 0.75rem; font-size: 0.85rem;">
+            <div style="color: var(--text-secondary); margin-bottom: 0.25rem;">Dars jadvali</div>
+            <div style="color: var(--accent-purple);">{{ group.schedule|default:"Kelishilmoqda" }}</div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="stat-card" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+        <h3 style="color: var(--text-secondary);">Hozircha guruhlar mavjud emas.</h3>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

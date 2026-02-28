@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ro'yxatdan o'tish | {{ course.name }}{% endblock %}
+{% block header %}Kursga Ro'yxatdan o'tish{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="stat-card" style="padding: 2.5rem;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h2 style="font-family: 'Orbitron'; color: var(--accent-blue); margin-bottom: 0.5rem;">{{ course.name }}
+            </h2>
+            <p style="color: var(--text-secondary);">Iltimos, ma'lumotlaringizni qoldiring, operatorlarimiz siz bilan
+                bog'lanishadi.</p>
+        </div>
+
+        <form method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% csrf_token %}
+            <div>
+                <label
+                    style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.9rem;">To'liq
+                    ism-sharifingiz</label>
+                <input type="text" name="name" required placeholder="Masalan: Azizbek Karimov"
+                    style="width: 100%; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--glass-border); color: white; border-radius: 0.75rem; padding: 1rem; outline: none; transition: border-color 0.3s ease;">
+            </div>
+
+            <div>
+                <label
+                    style="display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.9rem;">Telefon
+                    raqamingiz</label>
+                <input type="tel" name="phone" required placeholder="+998 90 123 45 67"
+                    style="width: 100%; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--glass-border); color: white; border-radius: 0.75rem; padding: 1rem; outline: none; transition: border-color 0.3s ease;">
+            </div>
+
+            <button type="submit" class="nav-item"
+                style="width: 100%; justify-content: center; background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple)); color: var(--bg-dark) !important; font-weight: 600; padding: 1rem; border: none; cursor: pointer; border-radius: 0.75rem; margin-top: 1rem;">
+                So'rov yuborish
+            </button>
+
+            <a href="{% url 'public_courses' %}"
+                style="text-align: center; color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; margin-top: 1rem; display: block;">Orqaga
+                qaytish</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
